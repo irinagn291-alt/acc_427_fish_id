@@ -40,5 +40,30 @@ import WidgetKit
    rRoot()
    #endif
  }
- var body:some Scene{WindowGroup{launchView.environmentObject(z).tint(rBlue).preferredColorScheme(.light).onOpenURL{u in if u.host=="species",let f=rK.all.first(where:{$0.id==u.lastPathComponent}){z.tab=1;z.shown=f}else if u.host=="finds"{z.tab=2}else if u.host=="guide"{z.tab=1}else{z.tab=0}}.sheet(item:$z.shown){f in NavigationStack{rProfile(f:f).toolbar{Button(rL("done")){z.shown=nil}}}.environmentObject(z)}.alert("Fish ID",isPresented:Binding(get:{z.alert != nil},set:{if !$0{z.alert=nil}})){Button(rL("ok")){z.alert=nil}}message:{Text(z.alert ?? "")}}}
+ var body: some Scene {
+  WindowGroup {
+   WebLaunchView { link in
+    launchView.environmentObject(z).tint(rBlue).preferredColorScheme(.light)
+     .onChange(of: link, initial: true) { _, event in
+      guard let url = event?.url, url.host != "native" else { return }
+      if url.host == "species", let fish = rK.all.first(where: { $0.id == url.lastPathComponent }) {
+       z.tab = 1
+       z.shown = fish
+      } else {
+       switch url.host {
+       case "finds": z.tab = 2
+       case "guide": z.tab = 1
+       default: z.tab = 0
+       }
+      }
+     }
+     .sheet(item: $z.shown) { fish in
+      NavigationStack { rProfile(f: fish).toolbar { Button(rL("done")) { z.shown = nil } } }.environmentObject(z)
+     }
+     .alert("Fish ID", isPresented: Binding(get: { z.alert != nil }, set: { if !$0 { z.alert = nil } })) {
+      Button(rL("ok")) { z.alert = nil }
+     } message: { Text(z.alert ?? "") }
+   }
+  }
+ }
 }

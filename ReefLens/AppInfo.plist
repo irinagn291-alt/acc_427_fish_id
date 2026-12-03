@@ -52,5 +52,7 @@
 	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Use the microphone to record sound in a video you attach to a form.</string>
 </dict>
 </plist>
